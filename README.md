@@ -147,6 +147,17 @@ patch:
 
 ## 自然码双拼输入法教程
 
+### NIM 整句转换（Windows 小狼毫）
+
+在小狼毫进程可读取 `NVIDIA_API_KEY`、安装目录有匹配位数的 `simplehttp.dll` 时，重启小狼毫并重新部署。输入至少 8 个字母的完整自然码双拼（如 `nihkuijx` → `ni hao shi jie`），光标放在末尾：
+
+- 按 `Ctrl+y` 立即请求，带「AI补全」的候选排在本地候选前。
+- 暂停 3 秒后首次按空格或数字选词，成功时只展示候选，再按一次选词。纯 Lua 不会在停手时自行联网；继续打字会重新计时。请求失败时沿用本地选词。
+
+仅将转换后的全拼发送给 NVIDIA NIM，不发送本地候选。含未知双拼、未完成音节或反查的输入不请求。网络请求同步执行，默认超时 4 秒；同一编码的结果缓存 30 秒，失败后冷却 10 秒。错误见 `%TEMP%\nim_ai.log`；缺失模块或密钥请检查小狼毫日志。
+
+在 [zrm2000.custom.yaml](./zrm2000.custom.yaml) 中修改 `nim_ai/idle_ms`（毫秒），将 `nim_ai/idle_follow` 设为 `false` 可仅保留快捷键，`nim_ai/enable: false` 可完全关闭。修改后重新部署。
+
 ### 什么是自然码
 
 自然码由周志农先生于 1986 年发明，是一种**音形结合**的输入法。它将汉字的拼音用双拼压缩为两键输入，同时提供形码（辅助码）用于快速筛选同音字。自然码是国内最早的双拼方案之一，影响深远。
@@ -284,7 +295,7 @@ patch:
 - 多领域扩展词库（计算机、医学、法律、财经、地理、成语、动物、食物等 30+ 子词库）
 - 万象语言模型（`wanxiang-lts-zh-hans.gram`）提供智能语句预测
 - 自定义短语（`custom_phrase.txt`）
-- Lua 扩展：以词定字、Vim 模式
+- Lua 扩展：以词定字、Vim 模式、NIM 整句转换（见本文开头）
 
 ---
 
@@ -664,9 +675,14 @@ patch:
 │   ├── v_filter.lua             # V模式符号优先
 │   ├── autocap_filter.lua       # 英文自动大写
 │   ├── vim_mode.lua             # Vim 编辑模式
+│   ├── nim_ai.lua               # NIM 整句转换
+│   ├── simplehttp.dll           # nim_ai.lua 依赖的 HTTP 模块（32/64 位需匹配小狼毫）
 │   ├── openfly_*.lua            # 小鹤专用扩展
 │   ├── wubi86_jidian_*.lua      # 五笔专用扩展
 │   └── ...
+│
+├── tests/                       # 单元测试
+│   └── nim_ai_test.lua          # nim_ai.lua 纯逻辑测试：lua tests/nim_ai_test.lua
 │
 ├── cn_dicts/                    # 雾凇拼音中文词库
 ├── en_dicts/                    # 英文/中英混合词库

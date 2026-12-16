@@ -1,5 +1,7 @@
 *
 !/.gitignore
+!/tests/
+!/tests/nim_ai_test.lua
 !/color_schemes.yaml
 !/custom_phrase_double.txt
 !/custom_phrase_t9.txt

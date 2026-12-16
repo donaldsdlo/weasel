@@ -20,3 +20,12 @@ patch:
   # 3) 英文混输过滤：en_spacer/cn_en_spacer 已在 engine 挂载并自动加空格；
   #    reduce_english_filter 默认 none（对形码无意义，不降级英文），如需可改 all。
   reduce_english_filter/mode: none
+
+  # 4) 整句转换：仅发送全拼。关闭 idle_follow 后仅由 Ctrl+y 触发。
+  nim_ai/enable: true
+  nim_ai/model: qwen/qwen4-35b-a3b
+  nim_ai/min_code_length: 8
+  nim_ai/idle_follow: true
+  nim_ai/idle_ms: 3000
+  nim_ai/trigger_key: Control+y
+  nim_ai/timeout: 4.0

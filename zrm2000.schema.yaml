@@ -29,7 +29,7 @@ switches:
 engine:
   processors:
     - lua_processor@select_character          # 以词定字
-    #- lua_processor@*cloud_pinyin*processor
+    - lua_processor@*nim_ai*processor
     - lua_processor@vim_mode
     - ascii_composer
     - recognizer
@@ -54,6 +54,7 @@ engine:
     #- lua_translator@cloud_pinyin_translator
     - table_translator@custom_phrase      # 自定义短语 custom_phrase.txt
   filters:
+    - lua_filter@*nim_ai*filter
     - simplifier
     - uniquifier
     - simplifier@emoji
