@@ -295,7 +295,7 @@ patch:
 - 多领域扩展词库（计算机、医学、法律、财经、地理、成语、动物、食物等 30+ 子词库）
 - 万象语言模型（`wanxiang-lts-zh-hans.gram`）提供智能语句预测
 - 自定义短语（`custom_phrase.txt`）
-- Lua 扩展：以词定字、Vim 模式、NIM 整句转换（见本文开头）
+- Lua 扩展：以词定字、Vim 模式
 
 ---
 
@@ -675,14 +675,9 @@ patch:
 │   ├── v_filter.lua             # V模式符号优先
 │   ├── autocap_filter.lua       # 英文自动大写
 │   ├── vim_mode.lua             # Vim 编辑模式
-│   ├── nim_ai.lua               # NIM 整句转换
-│   ├── simplehttp.dll           # nim_ai.lua 依赖的 HTTP 模块（32/64 位需匹配小狼毫）
 │   ├── openfly_*.lua            # 小鹤专用扩展
 │   ├── wubi86_jidian_*.lua      # 五笔专用扩展
 │   └── ...
-│
-├── tests/                       # 单元测试
-│   └── nim_ai_test.lua          # nim_ai.lua 纯逻辑测试：lua tests/nim_ai_test.lua
 │
 ├── cn_dicts/                    # 雾凇拼音中文词库
 ├── en_dicts/                    # 英文/中英混合词库
