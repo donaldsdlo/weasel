@@ -6,6 +6,7 @@ schema:
   schema_id: zrm2000
   name: "自然码2000"
   version: "2009新春版"
+  icon: "zrm2000.ico"           # string 方案图标，格式： .ico
   author:
     - 发明人: 周志农 先生
   description: |

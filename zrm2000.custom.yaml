@@ -1,6 +1,9 @@
 patch:
+  # 0) 方案图标：小狼毫/Weasel 在方案选单与托盘中显示 zrm2000.ico
+  schema/icon: "zrm2000.ico"
+
   # 1) 开启运行时用户词典：让个人词组与提交历史参与语句联想/调频
-  #    （原 schema 中 enable_user_dict: false 与 enable_sentence/encode_commit_history 矛盾）
+  #    （原 schema 中 enable_user_dict=false 与造句配置互相矛盾）
   translator/enable_user_dict: true
 
   # 2) 万星语法模型（需脚本翻译器 script_translator，已在 schema engine 中启用）
@@ -21,7 +24,13 @@ patch:
   #    reduce_english_filter 默认 none（对形码无意义，不降级英文），如需可改 all。
   reduce_english_filter/mode: none
 
-  # 4) 整句转换：仅发送全拼。关闭 idle_follow 后仅由 Ctrl+y 触发。
+  # 4) 候选后续编码提示：反查候选的完整编码，扣除已输入段，
+  #    剩余作为注释追加（lua/next_code_hint.lua）。
+  #    单字输入音码后显示 主形码+次形码（后续形码）。
+  #    前缀 next_code_hint/prefix；关闭 next_code_hint/enable: false
+  engine/filters/@next: lua_filter@*next_code_hint*filter
+
+  # 5) 整句转换：仅发送全拼。关闭 idle_follow 后仅由 Ctrl+y 触发。
   nim_ai/enable: true
   nim_ai/model: qwen/qwen4-35b-a3b
   nim_ai/min_code_length: 8
